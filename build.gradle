@@ -53,7 +53,7 @@ task ktlint(type: JavaExec) {
     args "--verbose", "!src/**/*.kt"
 }
 
-// ktlint 0.27.0 is not run by check: its dependency kolor 0.0.2 was only published to JCenter.
+check.dependsOn ktlint
 
 task ktlintFormat(type: JavaExec) {
     description = "Fix Kotlin code style deviations."
@@ -68,7 +68,8 @@ dokka {
 }
 
 dependencies {
-    ktlint "com.github.shyiko:ktlint:$ktlint_version"
+    // kolor 0.0.2 was only on JCenter; it is only used for colored output
+    ktlint("com.github.shyiko:ktlint:$ktlint_version") { exclude group: "com.andreapivetta.kolor" }
     compile "org.jetbrains.kotlin:kotlin-stdlib-js:$kotlin_version"
     compile "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     testCompile "org.jetbrains.kotlin:kotlin-test-js:$kotlin_version"
