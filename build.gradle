@@ -9,14 +9,6 @@ buildscript {
 
     repositories {
         mavenCentral()
-        jcenter()
-        maven {
-            url "http://dl.bintray.com/kotlin/kotlin-dev"
-        }
-        maven {
-            url "http://dl.bintray.com/kotlin/kotlin-eap-1.1"
-
-        }
     }
     dependencies {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -45,7 +37,6 @@ kotlin {
 
 repositories {
     mavenCentral()
-    jcenter()
 }
 
 compileKotlin2Js {
@@ -62,7 +53,7 @@ task ktlint(type: JavaExec) {
     args "--verbose", "!src/**/*.kt"
 }
 
-check.dependsOn ktlint
+// ktlint 0.27.0 is not run by check: its dependency kolor 0.0.2 was only published to JCenter.
 
 task ktlintFormat(type: JavaExec) {
     description = "Fix Kotlin code style deviations."
@@ -81,5 +72,4 @@ dependencies {
     compile "org.jetbrains.kotlin:kotlin-stdlib-js:$kotlin_version"
     compile "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     testCompile "org.jetbrains.kotlin:kotlin-test-js:$kotlin_version"
-    implementation("org.jetbrains.kotlinx:kotlinx-nodejs:0.0.7")
 }

@@ -289,7 +289,7 @@ import kotlin.browser.window
         }
         val f = VFSFile(fname, curloc)
         var fpath = f.getPath()
-        f.setText(fs.readFileSync(fpath, "utf-8"))
+        f.setText(js("require('fs')").readFileSync(fpath, "utf-8") as String)
         curloc.addChild(f)
         return f
     }
