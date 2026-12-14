@@ -1,6 +1,7 @@
 package venus.vfs
 
 import venus.Driver
+import venus.require
 import venusbackend.simulator.SimulatorSettings
 import kotlin.browser.window
 
@@ -289,7 +290,7 @@ import kotlin.browser.window
         }
         val f = VFSFile(fname, curloc)
         var fpath = f.getPath()
-        f.setText(js("require('fs')").readFileSync(fpath, "utf-8") as String)
+        f.setText(require("fs").readFileSync(fpath, "utf-8") as String)
         curloc.addChild(f)
         return f
     }
