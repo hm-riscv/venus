@@ -17,12 +17,15 @@
   },
   "homepage": "https://github.com/ThaumicMekanism/venus#readme",
   "devDependencies": {
-    "grunt": "1.0.4",
-    "grunt-cli": "^1.2.0",
+    "grunt": "^0.3.17",
+    "grunt-cli": "^1.5.0",
     "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^2.2.0",
-    "grunt-contrib-htmlmin": "^2.4.0",
-    "grunt-contrib-qunit": "^4.0.0",
-    "grunt-contrib-uglify": "^3.0.1"
+    "grunt-contrib-cssmin": "^5.0.0",
+    "grunt-contrib-htmlmin": "^3.1.0",
+    "grunt-contrib-qunit": "^11.0.0",
+    "grunt-contrib-uglify": "^5.2.2"
+  },
+  "allowScripts": {
+    "puppeteer@25.19.0": true
   }
 }
